@@ -1,0 +1,100 @@
+
+
+<nav class="bg-gray-900 text-white">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+
+    <a routerLink="/" class="text-xl font-bold">
+      🎬 CineVault
+    </a>
+
+    <div class="flex gap-6">
+
+      <a routerLink="/" class="text-gray-300 hover:text-white">
+        Home
+      </a>
+
+      <a routerLink="/favorites" class="text-gray-300 hover:text-white">
+        ❤️ Favorites
+      </a>
+
+    </div>
+
+  </div>
+</nav>
+
+
+
+<div class="min-h-screen bg-gray-100">
+
+  <header class="bg-gray-900 text-white">
+    <div class="max-w-6xl mx-auto px-6 py-5">
+      <h3 class="text-3xl font-bold">Movie Explorer</h3>
+      <p class="text-gray-300 mt-1">
+        Discover your next favorite movie
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-8">
+
+    <div class="mb-8">
+
+      <div class="relative">
+
+        <input type="text" placeholder="Search movies..." [(ngModel)]="searchText" class="w-full px-4 py-3 pr-12 rounded-lg border border-gray-300
+           focus:outline-none focus:ring-2 focus:ring-blue-500" />
+
+        @if (searchText) {
+        <button (click)="searchText = ''" class="absolute right-3 top-1/2 -translate-y-1/2
+             text-gray-500 hover:text-gray-900 text-xl" aria-label="Clear search">
+          ✕
+        </button>
+        }
+
+      </div>
+
+    </div>
+
+    <h2 class="text-2xl font-bold mb-6">
+      Popular Movies  ({{ filteredMovies.length }})
+    </h2>
+
+    @if (filteredMovies.length === 0) {
+    <p class="text-gray-500 text-lg">
+      No movies found.
+    </p>
+    }
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      @for (movie of filteredMovies; track movie.title) {
+      <div class="bg-white rounded-xl shadow overflow-hidden">
+
+        <img [src]="movie.image" [alt]="movie.title" class="w-full h-56 object-cover" />
+
+        <div class="p-4">
+          <h3 class="text-lg font-bold">
+            {{ movie.title }}
+          </h3>
+
+          <p class="text-gray-500 mt-1">
+            ⭐ {{ movie.rating }}
+          </p>
+
+
+          <button (click)="toggleFavorite(movie)"
+            class="w-full border border-gray-300 py-2 rounded-lg hover:bg-gray-100">
+            {{ movie.favorite ? '❤️ Favorited' : '🤍 Add to Favorites' }}
+          </button>
+
+          <a [routerLink]="['/movie', movie.title]" class="mt-4 block w-full bg-blue-600 text-white py-2 rounded-lg
+         hover:bg-blue-700 text-center">
+            View Details
+          </a>
+
+        </div>
+      </div>
+      }
+      
+    </div>
+  </main>
+</div>

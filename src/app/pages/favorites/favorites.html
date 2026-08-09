@@ -1,0 +1,71 @@
+<div class="min-h-screen bg-gray-100">
+
+  <nav class="bg-gray-900 text-white">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+
+      <a routerLink="/" class="text-xl font-bold">
+        🎬 Movie Explorer
+      </a>
+
+      <div class="flex gap-6">
+        <a routerLink="/" class="text-gray-300 hover:text-white">
+          Home
+        </a>
+
+        <a routerLink="/favorites" class="text-white font-semibold">
+          ❤️ Favorites
+        </a>
+      </div>
+
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-6 py-8">
+
+    <h1 class="text-3xl font-bold mb-6">
+      ❤️ My Favorites
+    </h1>
+
+    @if (favorites.length === 0)
+    {
+
+    <p class="text-gray-600">
+      You haven't added any favorites yet.
+    </p>
+
+    }
+
+    @else {
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      @for (movie of favorites; track movie.title) {
+
+      <div class="bg-white rounded-xl shadow overflow-hidden">
+
+        <img [src]="movie.image" [alt]="movie.title" class="w-full h-56 object-cover" />
+
+        <div class="p-4">
+
+          <h3 class="text-lg font-bold">
+            {{ movie.title }}
+          </h3>
+
+          <p class="text-gray-500 mt-1">
+            ⭐ {{ movie.rating }}
+          </p>
+          <button (click)="removeFavorite(movie)"
+            class="mt-4 w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600">
+            Remove from Favorites
+          </button>
+        </div>
+
+      </div>
+
+      }
+
+    </div>
+    }
+
+  </main>
+
+</div>
